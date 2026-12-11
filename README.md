@@ -1,8 +1,8 @@
-# Git History for Orca
+# Git Commit Graph for Orca
 
 Browse a color-coded Git commit graph for the active Orca workspace. When you switch to a Bot, the panel shows the most recent Git workspace you visited.
 
-Git History supports English and Simplified Chinese. It follows **Settings → Appearance → Language** in Orca and uses English for other languages.
+Git Commit Graph supports English and Simplified Chinese. It follows **Settings → Appearance → Language** in Orca and uses English for other languages.
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Git History supports English and Simplified Chinese. It follows **Settings → A
 
 ## Install
 
-Install from the Orca community directory. [Git History in Orca Plugins](https://orca.dev/plugins/xiaoAn19/git-history)
+Install from the Orca community directory. [Git Commit Graph in Orca Plugins](https://orca.dev/plugins/xiaoAn19/git-history)
 
 You can also install from GitHub with the Orca CLI.
 
@@ -19,7 +19,7 @@ You can also install from GitHub with the Orca CLI.
 orca plugin install xiaoAn19/git-history
 ```
 
-Review the permissions shown by Orca and follow its approval instructions. Select a local Git workspace in Orca and open **Git History**.
+Review the permissions shown by Orca and follow its approval instructions. Select a local Git workspace in Orca and open **Git Commit Graph**.
 
 To install a local copy, run `orca plugin install .` from the folder containing `orca-plugin.json`.
 
@@ -31,7 +31,7 @@ To install a local copy, run `orca plugin install .` from the folder containing 
 
 ## Permissions
 
-Git History uses `workspace:read` to locate your workspace. It runs read-only Git commands on your machine to read commit history and diffs. Orca labels the plugin **Full access** because it uses a `trusted-worker`.
+Git Commit Graph uses `workspace:read` to locate your workspace. It runs read-only Git commands on your machine to read commit history and diffs. Orca labels the plugin **Full access** because it uses a `trusted-worker`.
 
 ## License
 

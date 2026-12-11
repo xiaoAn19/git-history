@@ -63,7 +63,7 @@ export const messages = {
     pixels: width => width + ' px',
     workspaceFailed: 'Could not detect the current workspace',
     orcaPlugin: 'Orca plugin',
-    openInOrca: 'Open Git History in Orca',
+    openInOrca: 'Open Git Commit Graph in Orca',
     openInOrcaHint: 'This panel reads the active workspace from Orca.',
     errors: {
       git_missing: "Git was not found. Make sure it is on Orca's PATH.",
@@ -156,7 +156,7 @@ export const messages = {
     pixels: width => width + ' 像素',
     workspaceFailed: '无法识别当前工作区',
     orcaPlugin: 'Orca 插件',
-    openInOrca: '请在 Orca 中打开 Git History',
+    openInOrca: '请在 Orca 中打开 Git Commit Graph',
     openInOrcaHint: '此面板从 Orca 读取当前工作区。',
     errors: {
       git_missing: '找不到本机 Git。请确认 Git 已加入 Orca 的 PATH。',

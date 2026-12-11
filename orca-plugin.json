@@ -1,9 +1,9 @@
 {
   "manifestVersion": 2,
   "id": "workspace-commit-graph",
-  "name": "Git History",
+  "name": "Git Commit Graph",
   "description": "Browse a read-only Git commit graph for the active Orca workspace, or the most recent Git workspace while using a Bot.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "license": "MIT",
   "engines": { "orca": ">=1.4.302" },
   "pluginApi": 1,
@@ -14,7 +14,7 @@
   ],
   "cover": {
     "path": "assets/cover.png",
-    "alt": "The Git History logo beside a preview of the commit graph and file diff."
+    "alt": "The Git Commit Graph logo beside a preview of the commit graph and file diff."
   },
   "screenshots": [
     {
@@ -35,7 +35,7 @@
   ],
   "contributes": {
     "panels": [
-      { "id": "graph", "title": "Git History", "icon": "branch", "entry": "panel.html" }
+      { "id": "graph", "title": "Git Commit Graph", "icon": "branch", "entry": "panel.html" }
     ],
     "events": [
       { "on": "workspace.changed" }
