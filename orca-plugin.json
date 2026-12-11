@@ -3,7 +3,7 @@
   "id": "workspace-commit-graph",
   "name": "Git History",
   "description": "Browse a read-only Git commit graph for the active Orca workspace, or the most recent Git workspace while using a Bot.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "MIT",
   "engines": { "orca": ">=1.4.302" },
   "pluginApi": 1,
@@ -11,6 +11,27 @@
   "main": "worker.mjs",
   "capabilities": [
     { "kind": "workspace:read" }
+  ],
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "The Git History logo beside a preview of the commit graph and file diff."
+  },
+  "screenshots": [
+    {
+      "path": "assets/commit-graph.png",
+      "alt": "Color-coded commit lanes with local and remote branches, merge commits, and tags.",
+      "caption": "Branch and merge history"
+    },
+    {
+      "path": "assets/commit-details.png",
+      "alt": "A selected commit with its changed files and additions and deletions in a side-by-side details panel.",
+      "caption": "Commit details and file diff"
+    },
+    {
+      "path": "assets/bot-history-zh.png",
+      "alt": "The Simplified Chinese interface showing the previous Git workspace while a Bot is selected.",
+      "caption": "Simplified Chinese history while using a Bot"
+    }
   ],
   "contributes": {
     "panels": [

@@ -65,15 +65,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .topbar { min-height: 32px; flex-wrap: wrap; flex: none; }
 .app-icon {
-  display: grid;
-  width: 30px;
-  height: 30px;
+  display: block;
   flex: none;
-  place-items: center;
-  color: var(--muted);
-  border: 1px solid var(--stroke);
-  border-radius: 7px;
-  background: var(--bar);
+  object-fit: contain;
 }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 15px; font-weight: 650; white-space: nowrap; }
