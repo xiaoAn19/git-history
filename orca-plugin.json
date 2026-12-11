@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 2,
+  "id": "workspace-commit-graph",
+  "name": "Git History",
+  "description": "Browse a read-only Git commit graph for the active Orca workspace, or the most recent Git workspace while using a Bot.",
+  "version": "1.1.0",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.302" },
+  "pluginApi": 1,
+  "execution": "trusted-worker",
+  "main": "worker.mjs",
+  "capabilities": [
+    { "kind": "workspace:read" }
+  ],
+  "contributes": {
+    "panels": [
+      { "id": "graph", "title": "Git History", "icon": "branch", "entry": "panel.html" }
+    ],
+    "events": [
+      { "on": "workspace.changed" }
+    ]
+  }
+}

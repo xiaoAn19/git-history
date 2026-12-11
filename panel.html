@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git History</title>
+  <link rel="stylesheet" href="./panel.css">
+</head>
+<body>
+  <main class="preview" id="preview" aria-label="Git History">
+    <header class="topbar">
+      <span class="app-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 16 16"><path d="M4 6v4m0-2h3c2 0 4-1 4-3"/><circle cx="4" cy="4" r="1.7"/><circle cx="4" cy="12" r="1.7"/><circle cx="11" cy="3.5" r="1.7"/></svg>
+      </span>
+      <h1>Git History</h1>
+      <div class="workspace">
+        <span id="workspace-name" data-i18n="detectingWorkspace"></span>
+        <span id="branch-separator" aria-hidden="true" hidden>/</span><code id="workspace-branch" hidden></code>
+        <span class="source-note" id="source-note" data-i18n="previousWorkspace" hidden></span>
+      </div>
+      <span class="read-only" data-i18n="localReadOnly"></span>
+    </header>
+
+    <div class="toolbar" role="group" data-i18n-aria-label="filterCommits">
+      <div class="search-control">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.6" cy="6.6" r="3.9"/><path d="m9.5 9.5 3.7 3.7"/></svg>
+        <input id="search" type="search" data-i18n-aria-label="searchCommits" data-i18n-placeholder="searchLoaded" autocomplete="off" spellcheck="false">
+        <button type="button" id="clear-search" class="clear-button" data-i18n-aria-label="clearSearch" data-i18n-title="clearSearch" hidden>
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="scope-control">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6v4m0-2h3c2 0 4-1 4-3"/><circle cx="4" cy="4" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="11" cy="3.5" r="1.6"/></svg>
+        <select id="branch-filter" data-i18n-aria-label="branchFilter">
+          <option value="head" data-i18n="currentBranch"></option>
+          <option value="all" data-i18n="allBranches"></option>
+        </select>
+        <svg class="icon chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6 3 3 3-3"/></svg>
+      </div>
+      <button type="button" id="merge-filter" class="tool-button" aria-pressed="false" data-i18n-title="showMergesOnly">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5v6m6-6c0 3-3 4-6 4"/><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="3.5" r="1.5"/></svg>
+        <span class="tool-label" data-i18n="mergesOnly"></span>
+      </button>
+      <button type="button" id="locate-head" class="tool-button" data-i18n-aria-label="locateHead" data-i18n-title="locateWorkspaceHead">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1.6"/><path d="M8 1v2m0 10v2M1 8h2m10 0h2"/></svg>
+        <span class="tool-label" data-i18n="locateHead"></span>
+      </button>
+      <button type="button" id="refresh" class="tool-button" data-i18n-aria-label="refresh" data-i18n-title="refresh">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 7a5 5 0 1 0 .2 3M13 3v4H9"/></svg>
+      </button>
+    </div>
+
+    <div class="history-grid" id="history-grid">
+      <section class="history" aria-labelledby="history-label">
+        <div class="section-bar">
+          <h2 id="history-label" data-i18n="history"></h2>
+          <div class="section-actions">
+            <small id="history-count" role="status"></small>
+            <button type="button" class="text-button" id="load-more" data-i18n="loadOlder" hidden></button>
+          </div>
+        </div>
+        <p id="history-error" class="history-error" role="alert" hidden></p>
+        <div class="graph-scroll" id="graph-scroll">
+          <div class="graph-stage" id="graph-stage">
+            <svg class="lanes" id="lanes" aria-hidden="true"></svg>
+            <ol class="commit-list" id="commit-list" data-i18n-aria-label="commitList"></ol>
+          </div>
+          <div class="empty-state" id="empty-state" hidden>
+            <strong id="history-state-title"></strong>
+            <p id="history-state-message"></p>
+            <button type="button" id="history-state-action" hidden></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-resizer" id="detail-resizer" role="separator" aria-orientation="vertical"
+           aria-controls="detail" data-i18n-aria-label="resizeDetails" data-i18n-title="dragToResize" tabindex="0"></div>
+      <aside class="detail" id="detail" aria-labelledby="detail-label" hidden>
+        <div class="section-bar">
+          <h2 id="detail-label" data-i18n="details"></h2>
+          <button type="button" id="close-detail" class="icon-button" data-i18n-aria-label="closeDetails" data-i18n-title="closeDetails">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="detail-scroll" id="detail-scroll">
+          <div class="commit-summary" id="commit-summary"></div>
+          <div class="changes-title"><span data-i18n="changedFiles"></span><span id="file-count"></span></div>
+          <p id="detail-state" class="detail-state" role="status" hidden></p>
+          <ul class="file-list" id="file-list" data-i18n-aria-label="changedFiles"></ul>
+          <div class="diff" id="diff" data-i18n-aria-label="fileDiff"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="status-bar">
+      <div class="legend"><span class="merge-key" data-i18n="mergeCommit"></span><span id="filter-note" data-i18n="visibleParentLinks" hidden></span></div>
+      <span class="keyboard-hint">
+        <kbd>/</kbd> <span data-i18n="searchShortcut"></span>　<kbd>↑ ↓</kbd> <span data-i18n="navigateShortcut"></span>　<kbd>Enter</kbd> <span data-i18n="openShortcut"></span>
+      </span>
+    </footer>
+  </main>
+  <script type="module" src="./panel.mjs"></script>
+</body>
+</html>
